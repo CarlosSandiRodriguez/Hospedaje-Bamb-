@@ -1,0 +1,44 @@
+/* ===================================================================
+   TOKENS · Hospedaje Bambú
+   Identidad bloqueada: Opción C (verde + aqua + fondo fresco) + dorado.
+   Firma: nudos de bambú (estructura) · heliconia (emblema de marca).
+   =================================================================== */
+:root{
+  /* ---- Color ---- */
+  --verde-bambu:  #1C5A47;   /* primario · navbar, botones, títulos */
+  --verde-hoja:   #2F7D5E;   /* enlaces, hover */
+  --verde-hondo:  #15493A;   /* degradados, fondos oscuros */
+  --aqua-golfo:   #4FC2A9;   /* secundario fresco */
+  --aqua-claro:   #BFE6DC;   /* tintes, fondos suaves */
+  --oro:          #E2A755;   /* ACENTO de marca · CTA, detalles */
+  --oro-hondo:    #D69A3F;   /* dorado legible sobre fondos claros */
+  --cana:         #EEF2E8;   /* lienzo / fondo de página */
+  --superficie:   #FBF9F3;   /* tarjetas, superficies elevadas */
+  --carbon:       #15332A;   /* texto principal (verde casi negro) */
+  --musgo:        #6E8378;   /* texto secundario / mutado */
+  --niebla:       #D9E2DA;   /* bordes finos, divisores */
+  --error:        #C4533F;   /* validaciones */
+  --exito:        #2F7D5E;   /* confirmaciones */
+
+  /* ---- Tipografía ---- */
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --texto:   "DM Sans", system-ui, sans-serif;
+
+  --t-xs:  .78rem;   --t-sm:  .9rem;    --t-base: 1rem;
+  --t-md:  1.25rem;  --t-lg:  1.563rem; --t-xl:  1.953rem;
+  --t-2xl: 2.441rem; --t-3xl: clamp(2.4rem, 6vw, 3.5rem);
+
+  /* ---- Espaciado (escala de 4px) ---- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* ---- Radios, sombras, layout ---- */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --sombra-sm: 0 6px 18px -10px rgba(21,51,42,.30);
+  --sombra:    0 14px 40px -18px rgba(21,51,42,.35);
+  --max: 1120px;
+  --nav-h: 72px;
+
+  /* ---- Transiciones ---- */
+  --ease: cubic-bezier(.22,.61,.36,1);
+}

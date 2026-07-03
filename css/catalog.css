@@ -1,0 +1,53 @@
+/* ===================================================================
+   catalog.css · Catálogo de cabinas (RF-002)
+   Reutiliza .cabina / .escena de home.css y agrega lo propio del catálogo.
+   =================================================================== */
+
+.catalogo{ padding-block:var(--sp-8); }
+.catalogo__head{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:var(--sp-4); margin-bottom:var(--sp-6); }
+.catalogo__head .eyebrow{ display:block; margin-bottom:var(--sp-2); }
+.catalogo__head p{ color:var(--musgo); max-width:52ch; margin-top:6px; }
+
+/* Filtro por huéspedes */
+.catalogo__filtro{ display:flex; align-items:center; gap:var(--sp-3); }
+.catalogo__filtro label{ font-size:var(--t-sm); font-weight:600; color:var(--musgo); }
+.catalogo__filtro select{
+  font-family:var(--texto); font-size:var(--t-base); color:var(--carbon);
+  padding:10px 14px; border:1.5px solid var(--niebla); border-radius:var(--r-sm); background:var(--superficie);
+}
+.catalogo__filtro select:focus{ outline:none; border-color:var(--aqua-golfo); box-shadow:0 0 0 3px rgba(79,194,169,.25); }
+
+/* Grilla */
+.catalogo__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-5); }
+
+/* Imagen de cabina con respaldo: la escena (gradiente) queda detrás;
+   si la <img> falla o no existe, se ve el gradiente de marca. */
+.cabina__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+.cabina__chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--sp-4); }
+.chip{
+  font-size:var(--t-xs); font-weight:600; color:var(--verde-bambu);
+  background:var(--aqua-claro); padding:4px 10px; border-radius:var(--r-pill);
+}
+.cabina__cta{ margin-top:var(--sp-4); }
+.cabina__cta .btn{ width:100%; justify-content:center; }
+
+/* Estados */
+.estado{ text-align:center; padding-block:var(--sp-9); }
+.estado .heli{ font-size:2.2rem; margin-bottom:var(--sp-3); }
+.estado h3{ margin-bottom:var(--sp-2); }
+.estado p{ color:var(--musgo); max-width:44ch; margin-inline:auto; }
+.estado--error h3{ color:var(--error); }
+
+/* Skeletons de carga */
+.skeleton{ background:var(--superficie); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--sombra-sm); }
+.skeleton .sk-foto{ height:172px; background:linear-gradient(100deg,#e9efe7 30%,#f3f7f0 50%,#e9efe7 70%); background-size:200% 100%; animation:sk 1.2s var(--ease) infinite; }
+.skeleton .sk-linea{ height:12px; margin:14px 20px; border-radius:6px; background:linear-gradient(100deg,#e9efe7 30%,#f3f7f0 50%,#e9efe7 70%); background-size:200% 100%; animation:sk 1.2s var(--ease) infinite; }
+.skeleton .sk-linea.corta{ width:50%; }
+@keyframes sk{ from{ background-position:200% 0; } to{ background-position:-200% 0; } }
+
+@media (max-width: 960px){ .catalogo__grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width: 620px){
+  .catalogo__grid{ grid-template-columns:1fr; }
+  .catalogo__head{ flex-direction:column; align-items:stretch; }
+}
+@media (prefers-reduced-motion: reduce){ .skeleton .sk-foto, .skeleton .sk-linea{ animation:none; } }

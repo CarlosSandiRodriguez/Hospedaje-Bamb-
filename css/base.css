@@ -1,0 +1,137 @@
+/* ===================================================================
+   BASE · reset, tipografía, layout, navbar, footer, componentes
+   =================================================================== */
+
+/* ---- Reset ---- */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--texto);
+  color:var(--carbon);
+  background:var(--cana);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--verde-hoja); text-decoration:none; }
+a:hover{ color:var(--verde-bambu); }
+button{ font-family:inherit; cursor:pointer; }
+:focus-visible{ outline:3px solid var(--aqua-golfo); outline-offset:3px; border-radius:4px; }
+
+/* ---- Tipografía ---- */
+h1,h2,h3{ font-family:var(--display); letter-spacing:-.02em; line-height:1.1; color:var(--carbon); }
+h1{ font-size:var(--t-3xl); font-weight:800; }
+h2{ font-size:var(--t-xl); font-weight:700; }
+h3{ font-size:var(--t-md); font-weight:700; }
+.eyebrow{
+  font-size:var(--t-xs); font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--verde-hoja);
+}
+
+/* ---- Layout ---- */
+.wrap{ max-width:var(--max); margin-inline:auto; padding-inline:var(--sp-5); }
+.seccion{ padding-block:var(--sp-9); }
+
+/* ---- Firma: divisor de nudos de bambú ---- */
+.bambu-rule{ display:flex; align-items:center; gap:var(--sp-3); }
+.bambu-rule .node{
+  width:12px; height:12px; border-radius:50%;
+  background:var(--verde-bambu);
+  box-shadow:0 0 0 4px var(--cana), 0 0 0 5px var(--niebla);
+}
+.bambu-rule .stalk{
+  flex:1; height:3px; border-radius:2px; opacity:.5;
+  background:repeating-linear-gradient(90deg,
+    var(--verde-bambu) 0 44px, var(--aqua-golfo) 44px 50px);
+}
+
+/* ---- Botones ---- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  font-weight:600; font-size:var(--t-base); border:none;
+  padding:14px 26px; border-radius:var(--r-pill);
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease),
+             background .18s var(--ease), color .18s var(--ease);
+}
+.btn:active{ transform:translateY(1px); }
+.btn--acento{ background:var(--oro); color:#3a2a08; box-shadow:var(--sombra-sm); }
+.btn--acento:hover{ background:#d99a45; box-shadow:var(--sombra); transform:translateY(-2px); }
+.btn--primario{ background:var(--verde-bambu); color:var(--cana); }
+.btn--primario:hover{ background:var(--verde-hondo); color:var(--cana); transform:translateY(-2px); }
+.btn--secundario{ background:transparent; color:var(--verde-bambu); box-shadow:inset 0 0 0 2px var(--aqua-golfo); }
+.btn--secundario:hover{ background:var(--aqua-claro); color:var(--verde-bambu); }
+.btn--fantasma{ background:transparent; color:var(--cana); box-shadow:inset 0 0 0 1.5px rgba(238,242,232,.4); }
+.btn--fantasma:hover{ background:rgba(238,242,232,.12); color:var(--cana); }
+
+/* ===================== NAVBAR ===================== */
+.nav{
+  position:sticky; top:0; z-index:100;
+  height:var(--nav-h);
+  background:rgba(238,242,232,.85);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--niebla);
+}
+.nav__inner{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); }
+.nav__brand{ display:flex; align-items:center; gap:var(--sp-3); }
+.nav__brand img{ height:38px; width:auto; }
+.nav__links{ display:flex; align-items:center; gap:var(--sp-5); list-style:none; }
+.nav__links a{
+  color:var(--carbon); font-weight:500; font-size:var(--t-sm);
+  padding:6px 2px; position:relative;
+}
+.nav__links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px;
+  background:var(--oro); border-radius:2px; transform:scaleX(0);
+  transition:transform .2s var(--ease); transform-origin:left;
+}
+.nav__links a:hover::after,
+.nav__links a.is-active::after{ transform:scaleX(1); }
+.nav__links a.is-active{ color:var(--verde-bambu); }
+.nav__actions{ display:flex; align-items:center; gap:var(--sp-3); }
+.nav__toggle{ display:none; background:none; border:none; color:var(--carbon); }
+.nav__toggle svg{ width:26px; height:26px; }
+
+/* ===================== FOOTER ===================== */
+.pie{ background:var(--carbon); color:rgba(238,242,232,.75); padding-block:var(--sp-8) var(--sp-6); margin-top:var(--sp-8); }
+.pie__top{ display:flex; justify-content:space-between; gap:var(--sp-6); flex-wrap:wrap; }
+.pie__brand{ display:flex; align-items:center; gap:var(--sp-4); max-width:340px; }
+.pie__brand img{ width:74px; height:74px; border-radius:50%; }
+.pie__brand p{ font-size:var(--t-sm); }
+.pie h4{ font-family:var(--display); color:var(--cana); font-size:var(--t-base); margin-bottom:var(--sp-3); }
+.pie ul{ list-style:none; display:flex; flex-direction:column; gap:var(--sp-2); }
+.pie a{ color:rgba(238,242,232,.75); font-size:var(--t-sm); }
+.pie a:hover{ color:var(--oro); }
+.pie__legal{ margin-top:var(--sp-6); padding-top:var(--sp-4); border-top:1px solid rgba(238,242,232,.15); font-size:var(--t-xs); opacity:.7; }
+
+/* ===================== VISTAS / ROUTER ===================== */
+#app{ min-height:calc(100vh - var(--nav-h)); }
+.view{ animation:viewIn .4s var(--ease) both; }
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+/* placeholder para vistas en construcción */
+.placeholder{ text-align:center; padding-block:var(--sp-9); }
+.placeholder .eyebrow{ display:block; margin-bottom:var(--sp-3); }
+.placeholder h2{ margin-bottom:var(--sp-3); }
+.placeholder p{ color:var(--musgo); max-width:48ch; margin-inline:auto; }
+.placeholder .heli{ font-size:2.5rem; margin-bottom:var(--sp-4); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 800px){
+  .nav__toggle{ display:inline-flex; }
+  .nav__links{
+    position:absolute; top:var(--nav-h); left:0; right:0;
+    flex-direction:column; align-items:flex-start; gap:0;
+    background:var(--cana); border-bottom:1px solid var(--niebla);
+    padding:var(--sp-3) var(--sp-5);
+    transform:translateY(-12px); opacity:0; pointer-events:none;
+    transition:transform .2s var(--ease), opacity .2s var(--ease);
+  }
+  .nav__links li{ width:100%; }
+  .nav__links a{ display:block; padding:var(--sp-3) 0; width:100%; }
+  .nav.is-open .nav__links{ transform:none; opacity:1; pointer-events:auto; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}

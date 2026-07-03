@@ -1,0 +1,61 @@
+/* ===================================================================
+   resenas.css · Reseñas (RF-005): input de estrellas, formulario,
+   lista en el detalle y página pública.
+   =================================================================== */
+
+/* ---- Estrellas (lectura) ---- */
+.estrellas{ color:var(--oro); letter-spacing:1px; }
+.estrellas .vacia{ color:var(--niebla); }
+
+/* ---- Input de estrellas (interactivo) ---- */
+.star-input{ display:inline-flex; gap:4px; }
+.star-input button{
+  border:none; background:none; cursor:pointer; padding:2px;
+  font-size:1.7rem; line-height:1; color:var(--niebla);
+  transition:color .12s var(--ease), transform .12s var(--ease);
+}
+.star-input button:hover{ transform:scale(1.12); }
+.star-input button.on{ color:var(--oro); }
+
+/* ---- Formulario de reseña (en Mis reservaciones) ---- */
+.resena-form{ background:var(--cana); border:1px solid var(--niebla); border-radius:var(--r-md); padding:var(--sp-4); margin-top:var(--sp-3); }
+.resena-form h4{ font-family:var(--display); font-size:var(--t-base); margin-bottom:var(--sp-2); }
+.resena-form label{ display:block; font-size:var(--t-sm); font-weight:600; margin:var(--sp-3) 0 6px; }
+.resena-form textarea{
+  width:100%; font-family:var(--texto); font-size:var(--t-base); color:var(--carbon);
+  padding:11px 14px; border:1.5px solid var(--niebla); border-radius:var(--r-sm); background:var(--superficie);
+  resize:vertical; min-height:72px;
+}
+.resena-form textarea:focus{ outline:none; border-color:var(--aqua-golfo); box-shadow:0 0 0 3px rgba(79,194,169,.25); }
+.resena-form .acciones{ display:flex; gap:var(--sp-3); margin-top:var(--sp-3); }
+.resena-form__error{ color:var(--error); font-size:var(--t-sm); margin-top:8px; }
+
+/* ---- Lista de reseñas (detalle de cabina) ---- */
+.resenas-bloque{ margin-top:var(--sp-7); }
+.resenas-bloque__cab{ display:flex; align-items:baseline; gap:var(--sp-3); margin-bottom:var(--sp-4); flex-wrap:wrap; }
+.resenas-bloque__cab h2{ font-size:var(--t-lg); }
+.resenas-prom{ display:inline-flex; align-items:center; gap:8px; color:var(--musgo); font-size:var(--t-sm); }
+.resenas-prom b{ font-family:var(--display); font-size:var(--t-md); color:var(--carbon); }
+
+.resena{ background:var(--superficie); border-radius:var(--r-md); box-shadow:var(--sombra-sm); padding:var(--sp-4) var(--sp-5); margin-bottom:var(--sp-3); }
+.resena__top{ display:flex; justify-content:space-between; gap:var(--sp-3); align-items:center; margin-bottom:8px; }
+.resena__top .quien{ font-weight:600; }
+.resena__coment{ font-size:var(--t-sm); color:var(--carbon); }
+.resenas-vacio{ color:var(--musgo); font-size:var(--t-sm); }
+
+/* ---- Página pública de reseñas ---- */
+.resenas-pub{ padding-block:var(--sp-7) var(--sp-8); }
+.resenas-pub__head{ text-align:center; max-width:52ch; margin:0 auto var(--sp-6); }
+.resenas-pub__head .eyebrow{ display:block; margin-bottom:var(--sp-2); }
+.resenas-pub__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4); }
+.resenas-pub__grid .resena .habit{ font-size:var(--t-xs); color:var(--verde-hoja); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+
+@media (max-width: 900px){ .resenas-pub__grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width: 600px){ .resenas-pub__grid{ grid-template-columns:1fr; } }
+
+/* ---- Ajustes en Mis reservaciones ---- */
+.reserva-item__acc{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.reserva-item__resenada{ font-size:var(--t-xs); color:var(--exito); font-weight:600; }
+.badge--completada{ background:#d8f0e4; color:#1c6a4a; }
+.resena-slot:empty{ display:none; }
+@media (max-width: 860px){ .reserva-item__acc{ justify-content:flex-start; } }

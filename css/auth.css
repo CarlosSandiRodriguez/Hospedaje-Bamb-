@@ -1,0 +1,107 @@
+/* ===================================================================
+   auth.css · Vista de cuenta (ingresar / crear cuenta / perfil) · RF-001
+   =================================================================== */
+
+.auth-screen{
+  min-height:calc(100vh - var(--nav-h));
+  display:grid; place-items:center;
+  padding-block:var(--sp-8);
+}
+.auth-root{ width:100%; max-width:460px; }
+.auth-cargando{ text-align:center; color:var(--musgo); padding:var(--sp-8); }
+
+/* ---- Tarjeta ---- */
+.auth-card{
+  background:var(--superficie);
+  border-radius:var(--r-lg);
+  box-shadow:var(--sombra);
+  padding:var(--sp-6) var(--sp-6) var(--sp-5);
+}
+.auth-card__head{ text-align:center; margin-bottom:var(--sp-5); }
+.auth-card__head .heli{ display:inline-block; margin-bottom:var(--sp-2); }
+.auth-card__head h2{ font-size:var(--t-lg); }
+.auth-card__head p{ font-size:var(--t-sm); color:var(--musgo); margin-top:4px; }
+
+/* ---- Tabs ---- */
+.auth-tabs{
+  display:grid; grid-template-columns:1fr 1fr;
+  background:var(--cana); border-radius:var(--r-pill);
+  padding:4px; margin-bottom:var(--sp-5);
+}
+.auth-tab{
+  border:none; background:transparent; cursor:pointer;
+  font-family:var(--texto); font-weight:600; font-size:var(--t-sm);
+  color:var(--musgo); padding:10px; border-radius:var(--r-pill);
+  transition:background .18s var(--ease), color .18s var(--ease);
+}
+.auth-tab.is-active{ background:var(--verde-bambu); color:var(--cana); }
+
+/* ---- Campos ---- */
+.campo{ margin-bottom:var(--sp-4); }
+.campo label{ display:block; font-size:var(--t-sm); font-weight:600; margin-bottom:6px; }
+.campo input{
+  width:100%; font-family:var(--texto); font-size:var(--t-base); color:var(--carbon);
+  padding:12px 14px; border:1.5px solid var(--niebla); border-radius:var(--r-sm);
+  background:var(--cana); transition:border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.campo input:focus{ outline:none; border-color:var(--aqua-golfo); box-shadow:0 0 0 3px rgba(79,194,169,.25); }
+.campo .ayuda{ font-size:var(--t-xs); color:var(--musgo); margin-top:6px; min-height:1em; }
+.campo.error input{ border-color:var(--error); }
+.campo.error .ayuda{ color:var(--error); }
+
+/* ---- Error global ---- */
+.auth-alerta{
+  display:none;
+  background:rgba(196,83,63,.10); color:var(--error);
+  border:1px solid rgba(196,83,63,.3); border-radius:var(--r-sm);
+  padding:11px 14px; font-size:var(--t-sm); margin-bottom:var(--sp-4);
+}
+.auth-alerta.is-shown{ display:block; }
+
+/* ---- Botones / acciones ---- */
+.auth-form .btn{ width:100%; justify-content:center; margin-top:var(--sp-2); }
+.btn[disabled]{ opacity:.65; cursor:progress; }
+
+.auth-divisor{ display:flex; align-items:center; gap:var(--sp-3); color:var(--musgo); font-size:var(--t-xs); margin:var(--sp-5) 0; }
+.auth-divisor::before, .auth-divisor::after{ content:""; flex:1; height:1px; background:var(--niebla); }
+
+.btn-google{
+  width:100%; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--texto); font-weight:600; font-size:var(--t-base);
+  padding:12px; border-radius:var(--r-pill);
+  background:#fff; color:#3c4043; border:1.5px solid var(--niebla); cursor:pointer;
+  transition:box-shadow .18s var(--ease), transform .18s var(--ease);
+}
+.btn-google:hover{ box-shadow:var(--sombra-sm); transform:translateY(-1px); }
+.btn-google svg{ width:18px; height:18px; }
+
+/* ---- Perfil ---- */
+.perfil-card{
+  background:var(--superficie); border-radius:var(--r-lg); box-shadow:var(--sombra);
+  overflow:hidden;
+}
+.perfil-card__top{
+  background:linear-gradient(150deg,#1F6650,var(--verde-hondo));
+  padding:var(--sp-6) var(--sp-5) var(--sp-7);
+  color:var(--cana); text-align:center; position:relative;
+}
+.perfil-avatar{
+  width:78px; height:78px; border-radius:50%; margin:0 auto var(--sp-3);
+  display:grid; place-items:center;
+  background:var(--oro); color:#3a2a08;
+  font-family:var(--display); font-weight:800; font-size:var(--t-2xl);
+  box-shadow:0 0 0 5px rgba(238,242,232,.18);
+}
+.perfil-card__top h2{ color:var(--cana); font-size:var(--t-lg); }
+.perfil-rol{
+  display:inline-block; margin-top:8px;
+  font-size:var(--t-xs); font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  background:rgba(238,242,232,.16); color:var(--cana); padding:4px 12px; border-radius:var(--r-pill);
+}
+.perfil-card__body{ padding:var(--sp-5); }
+.perfil-dato{ display:flex; justify-content:space-between; gap:var(--sp-4); padding:12px 0; border-bottom:1px solid var(--niebla); }
+.perfil-dato:last-of-type{ border-bottom:none; }
+.perfil-dato .k{ color:var(--musgo); font-size:var(--t-sm); }
+.perfil-dato .v{ font-weight:600; font-size:var(--t-sm); text-align:right; word-break:break-word; }
+.perfil-acciones{ margin-top:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3); }
+.perfil-acciones .btn{ width:100%; justify-content:center; }

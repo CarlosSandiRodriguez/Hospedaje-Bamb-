@@ -1,0 +1,74 @@
+/* ===================================================================
+   detail.css · Detalle de cabina
+   =================================================================== */
+
+.detalle{ padding-block:var(--sp-6) var(--sp-8); }
+
+.detalle__volver{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:var(--t-sm); font-weight:600; color:var(--verde-hoja);
+  margin-bottom:var(--sp-5);
+}
+.detalle__volver:hover{ color:var(--verde-bambu); }
+
+.detalle__grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:var(--sp-7); align-items:start; }
+
+/* ---- Galería ---- */
+.galeria-det__principal{
+  position:relative; border-radius:var(--r-lg); overflow:hidden;
+  aspect-ratio:4/3; box-shadow:var(--sombra-sm);
+}
+.galeria-det__principal .escena{ position:absolute; inset:0; }
+.galeria-det__principal img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+.galeria-det__thumbs{ display:flex; gap:var(--sp-3); margin-top:var(--sp-3); flex-wrap:wrap; }
+.galeria-det__thumb{
+  position:relative; width:88px; height:64px; border-radius:var(--r-sm); overflow:hidden;
+  cursor:pointer; border:2px solid transparent; padding:0; background:none;
+  transition:border-color .15s var(--ease);
+}
+.galeria-det__thumb .escena{ position:absolute; inset:0; }
+.galeria-det__thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+.galeria-det__thumb.is-active{ border-color:var(--oro); }
+.galeria-det__thumb:focus-visible{ outline:3px solid var(--aqua-golfo); outline-offset:2px; }
+
+/* ---- Descripción ---- */
+.detalle__desc{ margin-top:var(--sp-6); }
+.detalle__desc h2{ font-size:var(--t-lg); margin-bottom:var(--sp-3); }
+.detalle__desc p{ color:var(--musgo); max-width:62ch; }
+
+.detalle__amenidades{ margin-top:var(--sp-5); }
+.detalle__amenidades h3{ font-size:var(--t-base); margin-bottom:var(--sp-3); }
+.detalle__amenidades ul{ list-style:none; display:flex; flex-wrap:wrap; gap:var(--sp-3); }
+.detalle__amenidades li{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:var(--t-sm); color:var(--carbon);
+  background:var(--superficie); border:1px solid var(--niebla);
+  padding:8px 14px; border-radius:var(--r-pill);
+}
+.detalle__amenidades svg{ width:16px; height:16px; color:var(--verde-hoja); }
+
+/* ---- Panel de reserva (sticky) ---- */
+.reserva-panel{
+  position:sticky; top:calc(var(--nav-h) + var(--sp-4));
+  background:var(--superficie); border-radius:var(--r-lg);
+  box-shadow:var(--sombra); padding:var(--sp-6);
+}
+.reserva-panel h1{ font-size:var(--t-xl); margin-bottom:var(--sp-2); }
+.reserva-panel__precio{ font-family:var(--display); font-weight:800; font-size:var(--t-2xl); color:var(--verde-bambu); }
+.reserva-panel__precio small{ font-family:var(--texto); font-weight:400; font-size:var(--t-sm); color:var(--musgo); }
+.reserva-panel__cap{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:var(--t-sm); color:var(--musgo); margin:var(--sp-3) 0 var(--sp-5);
+}
+.reserva-panel .btn{ width:100%; justify-content:center; }
+.reserva-panel__nota{ font-size:var(--t-xs); color:var(--musgo); text-align:center; margin-top:var(--sp-3); }
+
+/* ---- Estados ---- */
+.detalle .estado{ text-align:center; padding-block:var(--sp-9); }
+.detalle .estado .heli{ font-size:2.2rem; margin-bottom:var(--sp-3); }
+.detalle .estado p{ color:var(--musgo); margin-bottom:var(--sp-5); }
+
+@media (max-width: 860px){
+  .detalle__grid{ grid-template-columns:1fr; gap:var(--sp-5); }
+  .reserva-panel{ position:static; }
+}

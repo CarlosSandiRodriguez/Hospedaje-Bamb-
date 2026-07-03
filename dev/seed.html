@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semilla de datos · Bambú (solo desarrollo)</title>
+  <style>
+    body{ font-family:system-ui,sans-serif; max-width:560px; margin:60px auto; padding:0 20px; color:#15332A; }
+    h1{ font-size:1.4rem; }
+    p{ color:#6E8378; line-height:1.6; }
+    button{ font:inherit; font-weight:600; background:#1C5A47; color:#EEF2E8; border:none; padding:12px 22px; border-radius:999px; cursor:pointer; }
+    button:disabled{ opacity:.6; cursor:progress; }
+    pre{ background:#0f261f; color:#BFE6DC; padding:16px; border-radius:10px; margin-top:20px; white-space:pre-wrap; min-height:60px; }
+    .aviso{ background:#FBF3E6; border:1px solid #E2A755; border-radius:10px; padding:12px 14px; font-size:.9rem; color:#8a6a2a; }
+  </style>
+</head>
+<body>
+  <h1>Semilla de cabinas 🌱</h1>
+  <p class="aviso">Herramienta de <strong>desarrollo</strong>. Inserta 4 cabinas de ejemplo en Firestore.
+     Requiere las llaves en <code>js/services/firebase.config.js</code> y Firestore activo.</p>
+  <p>Se usan IDs fijos: si corrés esto otra vez, <strong>actualiza</strong> las mismas cabinas en lugar de duplicarlas.</p>
+  <button id="btn">Sembrar cabinas</button>
+  <pre id="log">Esperando…</pre>
+
+  <script type="module">
+    import { sembrar } from "./seed.js";
+    const log = document.getElementById("log");
+    const btn = document.getElementById("btn");
+    const escribir = (m) => { log.textContent += "\n" + m; };
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; log.textContent = "Sembrando…";
+      try { await sembrar(escribir); }
+      catch (e) { escribir("✗ Error: " + (e.message || e)); btn.disabled = false; }
+    });
+  </script>
+</body>
+</html>
